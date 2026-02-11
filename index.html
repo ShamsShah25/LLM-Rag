@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Chatbot</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+        color: #2f3640;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 500px;
+        max-width: 90%;
+    }
+    h1 {
+        text-align: center;
+        color: #40739e;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: 1px solid #dcdde1;
+        font-size: 16px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #40739e;
+        color: #ffffff;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #3498db;
+    }
+    .answer {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f1f2f6;
+        border-radius: 8px;
+        min-height: 60px;
+        white-space: pre-wrap;
+    }
+</style>
+<script>
+async function askQuestion() {
+    const query = document.getElementById("query").value;
+    if(!query) return;
+    
+    document.getElementById("answer").innerText = "⏳ Generating answer...";
+    
+    const res = await fetch("http://127.0.0.1:5000/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query})
+    });
+    
+    const data = await res.json();
+    document.getElementById("answer").innerText = data.answer;
+}
+</script>
+</head>
+<body>
+<div class="container">
+    <h1>RAG Chatbot</h1>
+    <input type="text" id="query" placeholder="Ask your question here..." onkeypress="if(event.key==='Enter'){askQuestion();}">
+    <button onclick="askQuestion()">Ask</button>
+    <div class="answer" id="answer"></div>
+</div>
+</body>
+</html>
